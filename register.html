@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+<div class="login-box">
+
+<h2>Crear Cuenta</h2>
+<form id="form-registro">
+<div class="input-group">
+<label>nombre</label>
+<input type="text" name="usuario" required placeholder="nombres y apellidos">
+</div>
+
+<div class="input-group">
+<label>email</label>
+<input type="email" name="email" required placeholder="email@correo.com">
+</div>
+
+<div class="input-group">
+<label>Contraseña</label>
+<input type="password" name="password" required placeholder="contraseña">
+</div>
+
+<div class="input-group">
+<label>direccion</label>
+<input type="text" name="direccion" required placeholder="ej: ministro carvajal123">
+</div>
+
+<div class="input-group">
+<label>telefono</label>
+<input type="tel" name="telefono" required placeholder="123456879">
+</div>
+
+<button type="submit">Registrarse</button>
+</form>
+<p id="mensaje" style="color:#c0392b; margin-top:10px;"></p>
+
+<p>¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+
+</div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+  document.getElementById("form-registro").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const r = await Auth.registrar({
+      usuario: f.elements["usuario"].value,
+      email: f.elements["email"].value,
+      password: f.elements["password"].value,
+      direccion: f.elements["direccion"].value,
+      telefono: f.elements["telefono"].value,
+    });
+    if (r.ok) {
+      alert("¡Registro exitoso! Ya puedes iniciar sesión.");
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("mensaje").textContent = "Error: " + r.mensaje;
+    }
+  });
+</script>
+</body>
+</html>
